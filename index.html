@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Карьера в МедСервис Плюс — Работа в здравоохранении</title>
+    <title>Работа в Городской клинической больнице №7</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -15,1102 +15,942 @@
         }
 
         :root {
-            --primary-blue: #1a5276;
-            --primary-blue-light: #2980b9;
-            --accent-green: #27ae60;
-            --accent-green-light: #2ecc71;
-            --text-dark: #2c3e50;
-            --text-gray: #5d6d7e;
-            --bg-light: #f8f9fa;
-            --bg-section: #ecf0f1;
-            --white: #ffffff;
-            --border-light: #dfe6e9;
+            --ink: #1a1a1a;
+            --ink-light: #4a4a4a;
+            --paper: #faf9f7;
+            --cream: #f0ede8;
+            --accent: #2d5a4a;
+            --accent-light: #e8f0ec;
+            --rust: #8b4d3b;
+            --border: #d4d0c8;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text-dark);
-            line-height: 1.6;
-            background: var(--white);
+            font-family: 'PT Sans', sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.7;
+            font-size: 17px;
         }
 
-        /* Header */
-        .header {
-            background: var(--white);
-            padding: 1rem 0;
+        .serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Navigation */
+        nav {
             position: fixed;
-            width: 100%;
             top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: var(--paper);
+            border-bottom: 1px solid var(--border);
         }
 
-        .container {
-            max-width: 1200px;
+        .nav-inner {
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .header-content {
+            padding: 0 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 70px;
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
+        .nav-logo {
+            font-family: 'PT Sans', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--ink);
             text-decoration: none;
-            color: var(--primary-blue);
         }
 
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
-            border-radius: 10px;
+        .nav-links {
             display: flex;
-            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--ink-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-cta {
+            font-size: 14px;
+            padding: 12px 28px;
+            background: var(--ink);
+            color: var(--paper);
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 70px;
+        }
+
+        .hero-left {
+            padding: 80px 60px 80px 80px;
+            display: flex;
+            flex-direction: column;
             justify-content: center;
-            color: white;
-            font-size: 1.5rem;
         }
 
-        .logo-text {
-            font-weight: 700;
-            font-size: 1.25rem;
+        .hero-eyebrow {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 30px;
         }
 
-        .logo-subtext {
-            font-size: 0.75rem;
-            color: var(--text-gray);
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(42px, 5vw, 64px);
             font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 40px;
+            max-width: 520px;
         }
 
-        .nav {
+        .hero-lead {
+            font-size: 18px;
+            color: var(--ink-light);
+            max-width: 440px;
+            margin-bottom: 50px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
             display: flex;
-            gap: 2rem;
+            gap: 20px;
             align-items: center;
-        }
-
-        .nav a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .nav a:hover {
-            color: var(--primary-blue);
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s;
-            cursor: pointer;
-            border: none;
         }
 
         .btn-primary {
-            background: var(--primary-blue);
+            display: inline-block;
+            padding: 16px 36px;
+            background: var(--accent);
             color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.2s;
         }
 
         .btn-primary:hover {
-            background: var(--primary-blue-light);
-            transform: translateY(-2px);
+            background: var(--ink);
         }
 
-        .btn-secondary {
-            background: var(--accent-green);
-            color: white;
+        .btn-text {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 15px;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 2px;
         }
 
-        .btn-secondary:hover {
-            background: var(--accent-green-light);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary-blue);
-            color: var(--primary-blue);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary-blue);
-            color: white;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 8rem 0 5rem;
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--white) 100%);
-            margin-top: 77px;
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(26, 82, 118, 0.1);
-            color: var(--primary-blue);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            color: var(--text-dark);
-        }
-
-        .hero h1 span {
-            color: var(--primary-blue);
-        }
-
-        .hero p {
-            font-size: 1.125rem;
-            color: var(--text-gray);
-            margin-bottom: 2rem;
-            max-width: 500px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .hero-image {
+        .hero-right {
+            background: var(--cream);
             position: relative;
-        }
-
-        .hero-image-main {
-            width: 100%;
-            height: 400px;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
-            position: relative;
         }
 
-        .hero-image-main::before {
-            content: '';
+        .hero-image-placeholder {
             position: absolute;
-            width: 300px;
-            height: 300px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            top: -50px;
-            right: -50px;
-        }
-
-        .hero-illustration {
-            font-size: 8rem;
-            color: white;
-            opacity: 0.9;
-        }
-
-        .hero-stats {
-            position: absolute;
-            bottom: -30px;
-            left: 50%;
-            transform: translateX(-50%);
+            inset: 60px;
+            background: linear-gradient(145deg, var(--accent) 0%, #1a3d32 100%);
             display: flex;
-            gap: 1rem;
-            background: white;
-            padding: 1.5rem 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            align-items: flex-end;
+            padding: 40px;
         }
 
-        .stat-item {
-            text-align: center;
-            padding: 0 1.5rem;
-            border-right: 1px solid var(--border-light);
+        .hero-image-caption {
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 280px;
         }
 
-        .stat-item:last-child {
-            border-right: none;
+        /* Stats strip */
+        .stats-strip {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 50px 0;
+        }
+
+        .stats-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 80px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat {
+            text-align: left;
         }
 
         .stat-number {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--primary-blue);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 8px;
         }
 
         .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-gray);
-            margin-top: 0.25rem;
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
         }
 
-        /* Benefits Section */
-        .benefits {
-            padding: 6rem 0;
-            background: var(--white);
+        /* Section common */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 80px;
         }
 
         .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-header h2 {
-            font-size: 2.25rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-        }
-
-        .section-header p {
-            font-size: 1.1rem;
-            color: var(--text-gray);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .benefits-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            grid-template-columns: 300px 1fr;
+            gap: 80px;
+            margin-bottom: 80px;
         }
 
-        .benefit-card {
-            padding: 2rem;
-            background: var(--bg-light);
-            border-radius: 15px;
-            transition: all 0.3s;
-            border: 1px solid transparent;
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
         }
 
-        .benefit-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-            border-color: var(--primary-blue-light);
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 400;
+            line-height: 1.3;
         }
 
-        .benefit-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.75rem;
-            margin-bottom: 1.25rem;
+        /* Why us */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
         }
 
-        .benefit-card h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            color: var(--text-dark);
+        .why-item {
+            background: var(--paper);
+            padding: 50px;
         }
 
-        .benefit-card p {
-            color: var(--text-gray);
-            font-size: 0.95rem;
+        .why-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--border);
+            margin-bottom: 20px;
         }
 
-        /* Vacancies Section */
-        .vacancies {
-            padding: 6rem 0;
-            background: var(--bg-section);
+        .why-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
         }
 
-        .vacancies-list {
+        .why-text {
+            color: var(--ink-light);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Vacancies */
+        .vacancies-section {
+            background: var(--cream);
+        }
+
+        .vacancy-list {
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
         }
 
-        .vacancy-card {
-            background: var(--white);
-            padding: 1.75rem 2rem;
-            border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
+        .vacancy {
+            display: grid;
+            grid-template-columns: 1fr 200px 180px 140px;
+            gap: 40px;
             align-items: center;
-            transition: all 0.3s;
-            border: 1px solid var(--border-light);
+            padding: 35px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.2s;
         }
 
-        .vacancy-card:hover {
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border-color: var(--primary-blue-light);
+        .vacancy:first-child {
+            border-top: 1px solid var(--border);
         }
 
-        .vacancy-info h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--text-dark);
+        .vacancy:hover {
+            background: rgba(255,255,255,0.5);
+            padding-left: 20px;
+            padding-right: 20px;
+            margin-left: -20px;
+            margin-right: -20px;
         }
 
-        .vacancy-meta {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
+        .vacancy-title {
+            font-size: 20px;
+            font-weight: 700;
         }
 
-        .vacancy-meta span {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: var(--text-gray);
-            font-size: 0.9rem;
+        .vacancy-dept {
+            font-size: 14px;
+            color: var(--ink-light);
+            margin-top: 6px;
+        }
+
+        .vacancy-location {
+            font-size: 15px;
+            color: var(--ink-light);
         }
 
         .vacancy-salary {
-            font-weight: 600;
-            color: var(--accent-green) !important;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.35rem 0.75rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            margin-left: 0.75rem;
-        }
-
-        .badge-hot {
-            background: #fee2e2;
-            color: #dc2626;
-        }
-
-        .badge-new {
-            background: #dcfce7;
-            color: #16a34a;
-        }
-
-        /* Culture Section */
-        .culture {
-            padding: 6rem 0;
-            background: var(--white);
-        }
-
-        .culture-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .culture-image {
-            background: linear-gradient(135deg, var(--accent-green), var(--accent-green-light));
-            height: 450px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .culture-image::before {
-            content: '';
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            bottom: -50px;
-            left: -50px;
-        }
-
-        .culture-illustration {
-            font-size: 6rem;
-            color: white;
-        }
-
-        .culture-text h2 {
-            font-size: 2.25rem;
+            font-size: 15px;
             font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: var(--text-dark);
         }
 
-        .culture-text p {
-            color: var(--text-gray);
-            margin-bottom: 1.5rem;
-            font-size: 1.05rem;
+        .vacancy-arrow {
+            text-align: right;
+            font-size: 20px;
+            color: var(--accent);
         }
 
-        .culture-values {
+        .vacancy-tag {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 4px 10px;
+            background: var(--rust);
+            color: white;
+            margin-left: 12px;
+            vertical-align: middle;
+        }
+
+        /* Quote section */
+        .quote-section {
+            background: var(--accent);
+            color: white;
+            padding: 100px 80px;
+        }
+
+        .quote-inner {
+            max-width: 1400px;
+            margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .value-item {
-            display: flex;
+            gap: 100px;
             align-items: center;
-            gap: 0.75rem;
-            color: var(--text-dark);
-            font-weight: 500;
         }
 
-        .value-icon {
-            width: 28px;
-            height: 28px;
-            background: rgba(39, 174, 96, 0.15);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-green);
-            font-size: 0.9rem;
-        }
-
-        /* Testimonials Section */
-        .testimonials {
-            padding: 6rem 0;
-            background: var(--bg-section);
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .testimonial-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 1px solid var(--border-light);
-        }
-
-        .testimonial-quote {
-            color: var(--text-gray);
-            font-size: 1rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            line-height: 1.5;
             font-style: italic;
         }
 
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+        .quote-author {
+            margin-top: 30px;
+            font-style: normal;
+            font-size: 15px;
         }
 
-        .author-avatar {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
-            border-radius: 50%;
+        .quote-author strong {
+            display: block;
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .quote-right {
+            font-size: 15px;
+            line-height: 1.9;
+            opacity: 0.85;
+        }
+
+        /* People */
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .person {
+            background: var(--cream);
+            padding: 40px;
+        }
+
+        .person-photo {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            margin-bottom: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .author-info h4 {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        .author-info p {
-            font-size: 0.85rem;
-            color: var(--text-gray);
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 6rem 0;
-            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
             color: white;
         }
 
-        .contact .section-header h2 {
-            color: white;
+        .person-quote {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--ink-light);
+            margin-bottom: 25px;
         }
 
-        .contact .section-header p {
-            color: rgba(255,255,255,0.8);
+        .person-name {
+            font-weight: 700;
+            font-size: 16px;
         }
 
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        .person-role {
+            font-size: 14px;
+            color: var(--ink-light);
+            margin-top: 4px;
+        }
+
+        .person-tenure {
+            font-size: 13px;
+            color: var(--accent);
+            margin-top: 8px;
+        }
+
+        /* Form */
+        .form-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        .form-left {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 100px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-left-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        .form-left-text {
+            font-size: 16px;
+            line-height: 1.8;
+            opacity: 0.7;
+            max-width: 400px;
+            margin-bottom: 50px;
+        }
+
+        .form-contact-item {
+            margin-bottom: 20px;
+        }
+
+        .form-contact-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            opacity: 0.5;
+            margin-bottom: 8px;
+        }
+
+        .form-contact-value {
+            font-size: 18px;
+        }
+
+        .form-contact-value a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .form-right {
+            background: var(--paper);
+            padding: 100px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            margin-bottom: 40px;
         }
 
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+            gap: 20px;
         }
 
         .form-group {
-            margin-bottom: 1.25rem;
+            margin-bottom: 25px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: var(--text-dark);
-            font-size: 0.95rem;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-light);
+            margin-bottom: 10px;
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 0.875rem 1rem;
-            border: 1px solid var(--border-light);
-            border-radius: 8px;
-            font-size: 1rem;
+            padding: 14px 0;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            background: transparent;
             font-family: inherit;
-            transition: border-color 0.3s;
+            font-size: 16px;
+            color: var(--ink);
+            transition: border-color 0.2s;
         }
 
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: var(--primary-blue);
+            border-color: var(--accent);
         }
 
         .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
+            resize: none;
+            height: 100px;
         }
 
         .form-submit {
-            width: 100%;
-            padding: 1rem;
-            font-size: 1rem;
+            margin-top: 20px;
+            padding: 18px 50px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-family: inherit;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
         }
 
-        .form-note {
-            text-align: center;
-            margin-top: 1rem;
-            font-size: 0.85rem;
-            color: var(--text-gray);
+        .form-submit:hover {
+            background: var(--ink);
+        }
+
+        .form-privacy {
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--ink-light);
+        }
+
+        .form-privacy a {
+            color: var(--accent);
         }
 
         /* Footer */
-        .footer {
-            background: var(--text-dark);
-            color: white;
-            padding: 4rem 0 2rem;
+        footer {
+            background: var(--cream);
+            padding: 60px 80px;
         }
 
-        .footer-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-brand p {
-            color: rgba(255,255,255,0.7);
-            margin-top: 1rem;
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        .footer-column h4 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 1.25rem;
-        }
-
-        .footer-column ul {
-            list-style: none;
-        }
-
-        .footer-column li {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-column a {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .footer-column a:hover {
-            color: white;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 2rem;
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
         }
 
-        .footer-bottom p {
-            color: rgba(255,255,255,0.5);
-            font-size: 0.9rem;
+        .footer-copy {
+            font-size: 14px;
+            color: var(--ink-light);
         }
 
-        .social-links {
+        .footer-links {
             display: flex;
-            gap: 1rem;
+            gap: 30px;
         }
 
-        .social-links a {
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
+        .footer-links a {
+            font-size: 14px;
+            color: var(--ink-light);
             text-decoration: none;
-            transition: background 0.3s;
         }
 
-        .social-links a:hover {
-            background: var(--primary-blue-light);
+        .footer-links a:hover {
+            color: var(--ink);
         }
 
         /* Responsive */
-        @media (max-width: 992px) {
-            .hero-content,
-            .culture-content {
+        @media (max-width: 1024px) {
+            .hero {
                 grid-template-columns: 1fr;
-                gap: 3rem;
             }
 
-            .hero h1 {
-                font-size: 2.5rem;
+            .hero-right {
+                min-height: 400px;
             }
 
-            .benefits-grid,
-            .testimonials-grid {
+            .stats-inner {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .footer-content {
-                grid-template-columns: repeat(2, 1fr);
+            .section-header {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vacancy {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .vacancy-arrow {
+                display: none;
+            }
+
+            .quote-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .people-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 768px) {
-            .nav {
+            .nav-links {
                 display: none;
             }
 
-            .hero {
-                padding: 5rem 0 4rem;
+            .section {
+                padding: 80px 30px;
             }
 
-            .hero h1 {
-                font-size: 2rem;
+            .hero-left {
+                padding: 60px 30px;
             }
 
-            .hero-stats {
-                position: relative;
-                bottom: 0;
-                left: 0;
-                transform: none;
-                margin-top: 2rem;
-                flex-wrap: wrap;
-                justify-content: center;
+            .stats-inner {
+                padding: 0 30px;
             }
 
-            .benefits-grid,
-            .testimonials-grid {
-                grid-template-columns: 1fr;
+            .quote-section {
+                padding: 60px 30px;
             }
 
-            .vacancy-card {
+            .form-left,
+            .form-right {
+                padding: 60px 30px;
+            }
+
+            footer {
+                padding: 40px 30px;
+            }
+
+            .footer-inner {
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
+                gap: 20px;
+                text-align: center;
             }
 
             .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-            }
-
-            .culture-values {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="#" class="logo">
-                    <div class="logo-icon">+</div>
-                    <div>
-                        <div class="logo-text">МедСервис Плюс</div>
-                        <div class="logo-subtext">Сеть медицинских центров</div>
-                    </div>
-                </a>
-                <nav class="nav">
-                    <a href="#benefits">Преимущества</a>
-                    <a href="#vacancies">Вакансии</a>
-                    <a href="#culture">О компании</a>
-                    <a href="#testimonials">Отзывы</a>
-                    <a href="#contact" class="btn btn-primary">Откликнуться</a>
-                </nav>
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">ГКБ №7</a>
+            <div class="nav-links">
+                <a href="#why">Преимущества</a>
+                <a href="#vacancies">Вакансии</a>
+                <a href="#people">Коллектив</a>
+                <a href="#form">Контакты</a>
             </div>
+            <a href="#form" class="nav-cta">Откликнуться</a>
         </div>
-    </header>
+    </nav>
 
-    <!-- Hero Section -->
     <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <span class="hero-badge">Ищем специалистов в команду</span>
-                    <h1>Постройте карьеру в <span>здравоохранении</span> вместе с нами</h1>
-                    <p>Присоединяйтесь к команде профессионалов, которые ежедневно помогают тысячам пациентов. Стабильность, развитие и достойная оплата труда.</p>
-                    <div class="hero-buttons">
-                        <a href="#vacancies" class="btn btn-primary">Смотреть вакансии</a>
-                        <a href="#contact" class="btn btn-outline">Отправить резюме</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="hero-image-main">
-                        <div class="hero-illustration">&#9764;</div>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <div class="stat-number">15+</div>
-                            <div class="stat-label">лет на рынке</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">1200+</div>
-                            <div class="stat-label">сотрудников</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">12</div>
-                            <div class="stat-label">клиник</div>
-                        </div>
-                    </div>
-                </div>
+        <div class="hero-left">
+            <p class="hero-eyebrow">Карьера в медицине</p>
+            <h1 class="hero-title">Здесь начинается ваш путь в здравоохранении</h1>
+            <p class="hero-lead">Городская клиническая больница №7 — многопрофильный стационар с&nbsp;70-летней историей. Мы ищем врачей, медсестёр и&nbsp;специалистов, готовых работать на&nbsp;благо пациентов.</p>
+            <div class="hero-actions">
+                <a href="#vacancies" class="btn-primary">Открытые позиции</a>
+                <a href="#why" class="btn-text">Почему мы</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-image-placeholder">
+                <p class="hero-image-caption">Главный корпус больницы. Введён в эксплуатацию в 1954 году, капитальный ремонт завершён в 2021.</p>
             </div>
         </div>
     </section>
 
-    <!-- Benefits Section -->
-    <section class="benefits" id="benefits">
-        <div class="container">
-            <div class="section-header">
-                <h2>Почему выбирают нас</h2>
-                <p>Мы создаём условия, в которых каждый сотрудник может реализовать свой потенциал</p>
+    <div class="stats-strip">
+        <div class="stats-inner">
+            <div class="stat">
+                <div class="stat-number">847</div>
+                <div class="stat-label">Коек в стационаре</div>
             </div>
-            <div class="benefits-grid">
-                <div class="benefit-card">
-                    <div class="benefit-icon">&#128176;</div>
-                    <h3>Конкурентная зарплата</h3>
-                    <p>Достойная оплата труда выше рынка, прозрачная система премирования и ежегодная индексация</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">&#128200;</div>
-                    <h3>Карьерный рост</h3>
-                    <p>Программы профессионального развития, обучение за счёт компании и возможности роста</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">&#127968;</div>
-                    <h3>Комфортные условия</h3>
-                    <p>Современное оборудование, удобные графики работы и дружный коллектив единомышленников</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">&#128156;</div>
-                    <h3>ДМС для сотрудников</h3>
-                    <p>Расширенная медицинская страховка для вас и скидки на услуги для членов семьи</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">&#127891;</div>
-                    <h3>Обучение и развитие</h3>
-                    <p>Корпоративный университет, конференции, сертификации и программы повышения квалификации</p>
-                </div>
-                <div class="benefit-card">
-                    <div class="benefit-icon">&#127758;</div>
-                    <h3>Стабильность</h3>
-                    <p>Официальное трудоустройство, белая зарплата и все социальные гарантии согласно ТК РФ</p>
-                </div>
+            <div class="stat">
+                <div class="stat-number">1 420</div>
+                <div class="stat-label">Сотрудников</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">23</div>
+                <div class="stat-label">Отделения</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">70</div>
+                <div class="stat-label">Лет работы</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" id="why">
+        <div class="section-header">
+            <p class="section-label">Преимущества</p>
+            <h2 class="section-title">Что получают наши сотрудники помимо стабильной работы</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-item">
+                <div class="why-number">01</div>
+                <h3 class="why-title">Официальное трудоустройство</h3>
+                <p class="why-text">Полный социальный пакет: оплачиваемый отпуск 28+ дней, больничные, декретные выплаты. Стаж учитывается для досрочной пенсии медработников.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">02</div>
+                <h3 class="why-title">Зарплата выше средней</h3>
+                <p class="why-text">Оклад + надбавки за стаж, категорию и ночные смены. Квартальные премии по результатам работы отделения. Своевременные выплаты два раза в месяц.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">03</div>
+                <h3 class="why-title">Профессиональный рост</h3>
+                <p class="why-text">Оплачиваем повышение квалификации и категории. Возможность участия в научной работе, публикации в рецензируемых журналах.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-number">04</div>
+                <h3 class="why-title">Современное оснащение</h3>
+                <p class="why-text">МРТ, КТ, ангиографический комплекс, оборудование для малоинвазивной хирургии. Работа на современном оборудовании европейских производителей.</p>
             </div>
         </div>
     </section>
 
-    <!-- Vacancies Section -->
-    <section class="vacancies" id="vacancies">
-        <div class="container">
-            <div class="section-header">
-                <h2>Открытые вакансии</h2>
-                <p>Найдите позицию, которая подходит именно вам</p>
-            </div>
-            <div class="vacancies-list">
-                <div class="vacancy-card">
-                    <div class="vacancy-info">
-                        <h3>Врач-терапевт <span class="badge badge-hot">Срочно</span></h3>
-                        <div class="vacancy-meta">
-                            <span>&#128205; Москва, м. Тверская</span>
-                            <span>&#128337; Полная занятость</span>
-                            <span class="vacancy-salary">&#128176; от 120 000 &#8381;</span>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary">Откликнуться</a>
+    <section class="section vacancies-section" id="vacancies">
+        <div class="section-header">
+            <p class="section-label">Вакансии</p>
+            <h2 class="section-title">Сейчас мы ищем специалистов на следующие позиции</h2>
+        </div>
+        <div class="vacancy-list">
+            <a href="#form" class="vacancy">
+                <div>
+                    <div class="vacancy-title">Врач-анестезиолог-реаниматолог<span class="vacancy-tag">Срочно</span></div>
+                    <div class="vacancy-dept">Отделение реанимации и интенсивной терапии</div>
                 </div>
-                <div class="vacancy-card">
-                    <div class="vacancy-info">
-                        <h3>Медицинская сестра <span class="badge badge-new">Новая</span></h3>
-                        <div class="vacancy-meta">
-                            <span>&#128205; Москва, м. Сокольники</span>
-                            <span>&#128337; Сменный график</span>
-                            <span class="vacancy-salary">&#128176; от 65 000 &#8381;</span>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary">Откликнуться</a>
+                <div class="vacancy-location">Москва, м. Бауманская</div>
+                <div class="vacancy-salary">от 145 000 ₽</div>
+                <div class="vacancy-arrow">→</div>
+            </a>
+            <a href="#form" class="vacancy">
+                <div>
+                    <div class="vacancy-title">Медицинская сестра палатная</div>
+                    <div class="vacancy-dept">Терапевтическое отделение</div>
                 </div>
-                <div class="vacancy-card">
-                    <div class="vacancy-info">
-                        <h3>Врач-кардиолог</h3>
-                        <div class="vacancy-meta">
-                            <span>&#128205; Санкт-Петербург</span>
-                            <span>&#128337; Полная занятость</span>
-                            <span class="vacancy-salary">&#128176; от 150 000 &#8381;</span>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary">Откликнуться</a>
+                <div class="vacancy-location">Москва, м. Бауманская</div>
+                <div class="vacancy-salary">от 58 000 ₽</div>
+                <div class="vacancy-arrow">→</div>
+            </a>
+            <a href="#form" class="vacancy">
+                <div>
+                    <div class="vacancy-title">Врач-хирург</div>
+                    <div class="vacancy-dept">Хирургическое отделение №2</div>
                 </div>
-                <div class="vacancy-card">
-                    <div class="vacancy-info">
-                        <h3>Администратор клиники <span class="badge badge-new">Новая</span></h3>
-                        <div class="vacancy-meta">
-                            <span>&#128205; Москва, м. Парк Культуры</span>
-                            <span>&#128337; 5/2</span>
-                            <span class="vacancy-salary">&#128176; от 55 000 &#8381;</span>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary">Откликнуться</a>
+                <div class="vacancy-location">Москва, м. Бауманская</div>
+                <div class="vacancy-salary">от 120 000 ₽</div>
+                <div class="vacancy-arrow">→</div>
+            </a>
+            <a href="#form" class="vacancy">
+                <div>
+                    <div class="vacancy-title">Врач функциональной диагностики</div>
+                    <div class="vacancy-dept">Диагностическое отделение</div>
                 </div>
-                <div class="vacancy-card">
-                    <div class="vacancy-info">
-                        <h3>Врач УЗИ-диагностики</h3>
-                        <div class="vacancy-meta">
-                            <span>&#128205; Казань</span>
-                            <span>&#128337; Гибкий график</span>
-                            <span class="vacancy-salary">&#128176; от 130 000 &#8381;</span>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary">Откликнуться</a>
+                <div class="vacancy-location">Москва, м. Бауманская</div>
+                <div class="vacancy-salary">от 95 000 ₽</div>
+                <div class="vacancy-arrow">→</div>
+            </a>
+            <a href="#form" class="vacancy">
+                <div>
+                    <div class="vacancy-title">Операционная медицинская сестра</div>
+                    <div class="vacancy-dept">Операционный блок</div>
                 </div>
+                <div class="vacancy-location">Москва, м. Бауманская</div>
+                <div class="vacancy-salary">от 72 000 ₽</div>
+                <div class="vacancy-arrow">→</div>
+            </a>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="quote-inner">
+            <blockquote>
+                <p class="quote-text">«Больница — это не просто место работы. Это школа, где каждый день учишься чему-то новому. За 12 лет здесь я вырос от ординатора до заведующего отделением.»</p>
+                <p class="quote-author">
+                    <strong>Сергей Владимирович Петров</strong>
+                    Заведующий хирургическим отделением №1, к.м.н.
+                </p>
+            </blockquote>
+            <div class="quote-right">
+                <p>ГКБ №7 — клиническая база трёх медицинских университетов. У нас проходят практику студенты и ординаторы, работают кандидаты и доктора наук.</p>
+                <p style="margin-top: 20px;">Мы поддерживаем тех, кто хочет развиваться: оплачиваем конференции, помогаем с публикациями, создаём условия для защиты диссертаций.</p>
             </div>
         </div>
     </section>
 
-    <!-- Culture Section -->
-    <section class="culture" id="culture">
-        <div class="container">
-            <div class="culture-content">
-                <div class="culture-image">
-                    <div class="culture-illustration">&#128101;</div>
-                </div>
-                <div class="culture-text">
-                    <h2>Работа, которая имеет значение</h2>
-                    <p>МедСервис Плюс — это сеть современных медицинских центров, где высокие стандарты качества сочетаются с заботой о каждом пациенте и сотруднике.</p>
-                    <p>Мы верим, что довольные сотрудники — залог качественной медицинской помощи. Поэтому создаём все условия для профессионального и личностного роста каждого члена нашей команды.</p>
-                    <div class="culture-values">
-                        <div class="value-item">
-                            <span class="value-icon">&#10003;</span>
-                            Профессионализм
-                        </div>
-                        <div class="value-item">
-                            <span class="value-icon">&#10003;</span>
-                            Командная работа
-                        </div>
-                        <div class="value-item">
-                            <span class="value-icon">&#10003;</span>
-                            Забота о людях
-                        </div>
-                        <div class="value-item">
-                            <span class="value-icon">&#10003;</span>
-                            Развитие
-                        </div>
-                    </div>
-                </div>
+    <section class="section" id="people">
+        <div class="section-header">
+            <p class="section-label">Коллектив</p>
+            <h2 class="section-title">Что говорят наши сотрудники о работе в больнице</h2>
+        </div>
+        <div class="people-grid">
+            <div class="person">
+                <div class="person-photo">МК</div>
+                <p class="person-quote">Пришла после медучилища, было страшно. Старшие коллеги помогли адаптироваться. Сейчас уже сама обучаю новеньких. Коллектив у нас дружный, это редкость.</p>
+                <p class="person-name">Мария Ковалёва</p>
+                <p class="person-role">Палатная медсестра, терапия</p>
+                <p class="person-tenure">В больнице 6 лет</p>
+            </div>
+            <div class="person">
+                <div class="person-photo">АБ</div>
+                <p class="person-quote">После частной клиники думал, что в государственной будет хуже. Ошибался. Оборудование современное, зарплата достойная, а главное — сложные интересные случаи.</p>
+                <p class="person-name">Алексей Белов</p>
+                <p class="person-role">Врач-кардиолог</p>
+                <p class="person-tenure">В больнице 3 года</p>
+            </div>
+            <div class="person">
+                <div class="person-photo">ЕН</div>
+                <p class="person-quote">За два года получила вторую категорию, прошла курсы по УЗИ-диагностике за счёт больницы. Руководство реально поддерживает тех, кто хочет учиться.</p>
+                <p class="person-name">Елена Новикова</p>
+                <p class="person-role">Врач-терапевт</p>
+                <p class="person-tenure">В больнице 2 года</p>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <h2>Отзывы сотрудников</h2>
-                <p>Узнайте, что говорят о работе у нас наши коллеги</p>
+    <section class="form-section" id="form">
+        <div class="form-left">
+            <h2 class="form-left-title">Готовы обсудить вашу кандидатуру</h2>
+            <p class="form-left-text">Заполните форму или свяжитесь с отделом кадров напрямую. Мы отвечаем в течение двух рабочих дней.</p>
+            <div class="form-contact-item">
+                <p class="form-contact-label">Телефон</p>
+                <p class="form-contact-value"><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
             </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <p class="testimonial-quote">"Работаю в компании уже 5 лет. За это время прошла путь от медсестры до старшей медицинской сестры. Руководство действительно заинтересовано в развитии сотрудников."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">АК</div>
-                        <div class="author-info">
-                            <h4>Анна Козлова</h4>
-                            <p>Старшая медсестра, 5 лет в компании</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-quote">"Отличные условия труда и современное оборудование. Здесь можно спокойно сосредоточиться на главном — помощи пациентам, не отвлекаясь на бытовые неудобства."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">ДМ</div>
-                        <div class="author-info">
-                            <h4>Дмитрий Морозов</h4>
-                            <p>Врач-терапевт, 3 года в компании</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-quote">"Нравится атмосфера в коллективе — все помогают друг другу. Компания оплачивает обучение и конференции, что очень ценно для профессионального роста."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">ЕС</div>
-                        <div class="author-info">
-                            <h4>Елена Соколова</h4>
-                            <p>Врач-кардиолог, 2 года в компании</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="form-contact-item">
+                <p class="form-contact-label">Электронная почта</p>
+                <p class="form-contact-value"><a href="mailto:hr@gkb7.ru">hr@gkb7.ru</a></p>
+            </div>
+            <div class="form-contact-item">
+                <p class="form-contact-label">Адрес</p>
+                <p class="form-contact-value">105064, Москва,<br>ул. Бауманская, д. 28</p>
             </div>
         </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2>Присоединяйтесь к команде</h2>
-                <p>Заполните форму, и наш HR-специалист свяжется с вами в ближайшее время</p>
-            </div>
-            <form class="contact-form">
+        <div class="form-right">
+            <h3 class="form-title">Оставить заявку</h3>
+            <form>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="name">Имя *</label>
-                        <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+                        <label for="name">Имя и фамилия</label>
+                        <input type="text" id="name" name="name" required>
                     </div>
                     <div class="form-group">
-                        <label for="phone">Телефон *</label>
-                        <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="example@mail.ru">
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="email" name="email">
                 </div>
                 <div class="form-group">
-                    <label for="position">Интересующая вакансия</label>
+                    <label for="position">Желаемая должность</label>
                     <select id="position" name="position">
-                        <option value="">Выберите вакансию</option>
-                        <option value="therapist">Врач-терапевт</option>
+                        <option value="">Выберите из списка</option>
+                        <option value="anesthesiologist">Врач-анестезиолог-реаниматолог</option>
                         <option value="nurse">Медицинская сестра</option>
-                        <option value="cardiologist">Врач-кардиолог</option>
-                        <option value="admin">Администратор клиники</option>
-                        <option value="ultrasound">Врач УЗИ-диагностики</option>
+                        <option value="surgeon">Врач-хирург</option>
+                        <option value="diagnostics">Врач функциональной диагностики</option>
+                        <option value="surgery-nurse">Операционная медсестра</option>
                         <option value="other">Другая позиция</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="message">Сопроводительное письмо</label>
-                    <textarea id="message" name="message" placeholder="Расскажите немного о себе и своём опыте работы..."></textarea>
+                    <label for="message">Дополнительно</label>
+                    <textarea id="message" name="message" placeholder="Опыт работы, категория, вопросы..."></textarea>
                 </div>
-                <button type="submit" class="btn btn-secondary form-submit">Отправить заявку</button>
-                <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+                <button type="submit" class="form-submit">Отправить</button>
+                <p class="form-privacy">Отправляя форму, вы соглашаетесь с <a href="#">политикой обработки персональных данных</a></p>
             </form>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <div class="logo-icon">+</div>
-                        <div>
-                            <div class="logo-text" style="color: white;">МедСервис Плюс</div>
-                        </div>
-                    </a>
-                    <p>Сеть современных медицинских центров. Более 15 лет заботимся о здоровье наших пациентов и сотрудников.</p>
-                </div>
-                <div class="footer-column">
-                    <h4>Соискателям</h4>
-                    <ul>
-                        <li><a href="#vacancies">Вакансии</a></li>
-                        <li><a href="#benefits">Преимущества</a></li>
-                        <li><a href="#culture">О компании</a></li>
-                        <li><a href="#contact">Отправить резюме</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4>Контакты</h4>
-                    <ul>
-                        <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
-                        <li><a href="mailto:hr@medservice.ru">hr@medservice.ru</a></li>
-                        <li><a href="#">г. Москва, ул. Тверская, 12</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4>Документы</h4>
-                    <ul>
-                        <li><a href="#">Политика конфиденциальности</a></li>
-                        <li><a href="#">Согласие на обработку ПД</a></li>
-                        <li><a href="#">Лицензии</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 МедСервис Плюс. Все права защищены.</p>
-                <div class="social-links">
-                    <a href="#" title="ВКонтакте">VK</a>
-                    <a href="#" title="Telegram">TG</a>
-                    <a href="#" title="Одноклассники">OK</a>
-                </div>
+    <footer>
+        <div class="footer-inner">
+            <p class="footer-copy">© 2024 ГБУЗ «ГКБ №7 ДЗМ»</p>
+            <div class="footer-links">
+                <a href="#">Лицензии</a>
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Основной сайт больницы</a>
             </div>
         </div>
     </footer>
